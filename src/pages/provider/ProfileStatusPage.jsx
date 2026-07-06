@@ -1,0 +1,3 @@
+import { useAuth } from '../../context/AuthContext';
+import ProviderStatusCard from '../../components/provider/ProviderStatusCard';
+export default function ProfileStatusPage(){ const { userProfile } = useAuth(); return <div className="space-y-5"><h1 className="text-2xl font-bold">Provider profile status</h1><ProviderStatusCard profile={userProfile}/><div className="card p-5"><h2 className="font-bold">Approval checklist</h2><ul className="mt-3 space-y-2 text-sm text-slate-600"><li>✓ Business profile created</li><li>• Upload KYC documents placeholder</li><li>• Add your first service</li><li>• Admin reviews your profile and services</li><li>• Approved services go live publicly</li></ul></div></div>; }

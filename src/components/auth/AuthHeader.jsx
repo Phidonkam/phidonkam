@@ -1,0 +1,1 @@
+export default function AuthHeader({ title, subtitle }) { return <div className="mb-6 text-center sm:text-left"><p className="text-sm font-bold uppercase tracking-wide text-brand-700">PHIDONKAM</p><h1 className="mt-1 text-2xl font-black sm:text-3xl">{title}</h1>{subtitle && <p className="mt-2 text-sm text-slate-600">{subtitle}</p>}</div>; }

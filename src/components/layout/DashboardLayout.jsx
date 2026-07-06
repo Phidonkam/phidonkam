@@ -1,0 +1,14 @@
+import { Link, Outlet } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext';
+import NotificationBell from '../notifications/NotificationBell';
+
+const linksByRole = {
+  admin: [['/admin/dashboard','Dashboard'],['/admin/providers','Providers'],['/admin/services','Services'],['/admin/kyc','KYC'],['/admin/reviews','Reviews'],['/admin/fraud-reports','Reports'],['/admin/featured-services','Featured'],['/admin/users','Users'],['/admin/trust-safety','Trust'],['/admin/audit-logs','Audit Logs'],['/admin/analytics','Analytics'],['/admin/reports','Reports'],['/admin/security-audit','Security'],['/admin/backup-recovery','Backups'],['/admin/seed','Seed']],
+  provider: [['/provider/dashboard','Dashboard'],['/provider/services','Services'],['/provider/bookings','Bookings'],['/provider/kyc','KYC'],['/provider/profile-status','Status']],
+  customer: [['/customer/dashboard','Dashboard'],['/customer/bookings','Bookings'],['/customer/favorites','Favorites'],['/customer/saved-searches','Saved Searches'],['/customer/reviews','Reviews']]
+};
+
+export default function DashboardLayout({ title='Dashboard' }){
+  const { profile, userProfile, role, logout } = useAuth(); const activeProfile = profile || userProfile; const nav = linksByRole[role] || [];
+  return <div className="min-h-screen overflow-x-hidden bg-slate-50"><a href="#dashboard-content" className="skip-link">Skip to dashboard content</a><aside className="border-b bg-white"><div className="container-safe flex min-h-16 items-center justify-between gap-3"><Link to="/" className="min-w-0 truncate font-black text-brand-700">PHIDONKAM</Link><div className="flex min-w-0 items-center gap-2 sm:gap-3"><NotificationBell/><Link className="btn-outline hidden sm:inline-flex" to="/profile">Profile</Link><Link className="btn-outline hidden lg:inline-flex" to="/account/settings">Settings</Link><span className="hidden max-w-36 truncate text-sm text-slate-600 xl:inline" title={activeProfile?.name || activeProfile?.email}>{activeProfile?.name || activeProfile?.email}</span><button className="btn-outline" onClick={logout}>Logout</button></div></div>{nav.length ? <nav aria-label="Dashboard navigation" className="container-safe pb-3"><div className="flex gap-2 overflow-x-auto pb-1">{nav.map(([to,label]) => <Link key={to} to={to} className="shrink-0 rounded-full border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700 hover:border-emerald-400 hover:text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-600">{label}</Link>)}</div></nav> : null}</aside><main id="dashboard-content" className="container-safe min-w-0 py-6"><div className="mb-5 flex flex-wrap gap-2 sm:hidden"><Link className="btn-outline" to="/profile">Profile</Link><Link className="btn-outline" to="/account/settings">Settings</Link></div><h1 className="mb-5 break-words text-2xl font-black">{title}</h1><Outlet/></main></div>;
+}

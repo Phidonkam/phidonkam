@@ -1,0 +1,1 @@
+export default function FullPageLoader({ message = 'Loading PHIDONKAM...' }){return <div className="flex min-h-[60vh] items-center justify-center px-4"><div className="text-center"><div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-700"/><p className="mt-4 font-semibold text-slate-600">{message}</p></div></div>}

@@ -1,0 +1,1 @@
+export default function EvidenceUpload({ onChange }) { return <div><label className="label">Evidence (optional)</label><input className="input" type="file" accept="image/*,application/pdf" onChange={e=>onChange?.(e.target.files?.[0] || null)}/><p className="mt-1 text-xs text-slate-500">Optional screenshot/photo/PDF, max 5MB.</p></div>; }

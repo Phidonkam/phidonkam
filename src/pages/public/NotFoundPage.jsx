@@ -1,0 +1,4 @@
+import { Link } from 'react-router-dom';
+import { useEffect } from 'react';
+import { setSeo, buildPageTitle } from '../../utils/seo';
+export default function NotFoundPage(){ useEffect(()=>setSeo({title:buildPageTitle(['Page not found']),description:'The PHIDONKAM page you requested was not found.'}),[]); return <section className="container-safe flex min-h-[70vh] items-center justify-center py-12"><div className="card max-w-xl p-6 text-center sm:p-8"><p className="text-sm font-bold uppercase tracking-wide text-emerald-700">404</p><h1 className="mt-3 text-3xl font-black text-slate-950">Page not found</h1><p className="mt-3 text-slate-600">The page may have moved, or the link may be incorrect. You can search services or return to the home page.</p><div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center"><Link className="btn-primary" to="/services">Search services</Link><Link className="btn-outline" to="/">Go home</Link></div></div></section> }

@@ -1,0 +1,6 @@
+import { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { getKycDocumentById } from '../../services/adminService';
+import { Badge } from '../../components/admin/AdminStatusBadges';
+export default function AdminKycDetailsPage(){ const {documentId}=useParams(); const [d,setD]=useState(null); useEffect(()=>{getKycDocumentById(documentId).then(setD)},[documentId]); if(!d) return <p className="rounded-3xl bg-white p-5">Loading KYC document...</p>; return <div className="space-y-5"><Link to="/admin/kyc" className="font-bold text-emerald-700">← Back</Link><div className="rounded-3xl bg-white p-5"><div className="flex flex-wrap items-center gap-2"><h1 className="text-2xl font-black">{d.documentType||'KYC Document'}</h1><Badge value={d.status}/></div><div className="mt-4 grid gap-3 md:grid-cols-2"><Info k="Provider" v={d.providerBusinessName||d.providerName||d.providerId}/><Info k="File" v={d.fileName||d.name}/><Info k="Remarks" v={d.remarks}/></div>{d.fileUrl?<a className="btn-primary mt-5" href={d.fileUrl} target="_blank" rel="noreferrer">Open Uploaded Document</a>:null}</div></div> }
+function Info({k,v}){return <div className="rounded-2xl bg-slate-50 p-3"><p className="text-xs font-bold text-slate-500">{k}</p><p className="font-semibold">{v||'—'}</p></div>}

@@ -1,0 +1,6 @@
+import { addDoc, collection, deleteDoc, doc, getDocs, query, serverTimestamp, where } from 'firebase/firestore';
+import { db } from '../app/firebase';
+import { COLLECTIONS } from '../constants/appConstants';
+export async function saveSearch(userId, data) { const snap = await getDocs(query(collection(db, COLLECTIONS.SAVED_SEARCHES), where('userId','==',userId))); const exists = snap.docs.some((d) => JSON.stringify({search:d.data().search||'',category:d.data().category||'',location:d.data().location||'',availableNow:d.data().availableNow||'',sort:d.data().sort||''}) === JSON.stringify({search:data.search||'',category:data.category||'',location:data.location||'',availableNow:data.availableNow||'',sort:data.sort||''})); if (exists) return null; const ref = await addDoc(collection(db, COLLECTIONS.SAVED_SEARCHES), { userId, ...data, createdAt: serverTimestamp() }); return ref.id; }
+export async function getSavedSearches(userId) { const snap = await getDocs(query(collection(db, COLLECTIONS.SAVED_SEARCHES), where('userId','==',userId))); return snap.docs.map((d) => ({ id: d.id, ...d.data() })); }
+export async function deleteSavedSearch(id) { await deleteDoc(doc(db, COLLECTIONS.SAVED_SEARCHES, id)); }

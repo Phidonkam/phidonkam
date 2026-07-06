@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function RoleRegisterCard({ title, points = [], to, buttonText }) { return <div className="card flex min-w-0 flex-col p-5"><h2 className="text-xl font-black">{title}</h2><ul className="mt-4 flex-1 space-y-2 text-sm text-slate-600">{points.map((p)=><li key={p}>• {p}</li>)}</ul><Link className="btn-primary mt-5 w-full" to={to}>{buttonText}</Link></div>; }

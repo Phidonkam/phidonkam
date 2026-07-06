@@ -1,0 +1,3 @@
+import AuthHeader from '../../components/auth/AuthHeader';
+import RoleRegisterCard from '../../components/auth/RoleRegisterCard';
+export default function RegisterPage() { return <section className="container-safe py-10"><AuthHeader title="Create your PHIDONKAM account" subtitle="Choose how you want to use the marketplace."/><div className="grid gap-5 md:grid-cols-2"><RoleRegisterCard title="Join as Customer" to="/register/customer" buttonText="Register as Customer" points={['Find trusted local services','Save providers','Book services','Review providers']}/><RoleRegisterCard title="Join as Provider" to="/register/provider" buttonText="Register as Provider" points={['List your services','Get local leads','Build trust','Grow your business']}/></div></section>; }

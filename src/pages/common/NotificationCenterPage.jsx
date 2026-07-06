@@ -1,0 +1,6 @@
+import { useEffect, useState } from 'react';
+import { useAuth } from '../../context/AuthContext';
+import { getUserNotifications, markAllNotificationsAsRead, markNotificationAsRead } from '../../services/notificationService';
+import NotificationItem from '../../components/notifications/NotificationItem';
+import EmptyState from '../../components/common/EmptyState';
+export default function NotificationCenterPage(){ const { currentUser }=useAuth(); const [items,setItems]=useState([]); const load=()=> currentUser?.uid && getUserNotifications(currentUser.uid).then(setItems); useEffect(load,[currentUser?.uid]); const markAll=async()=>{ await markAllNotificationsAsRead(currentUser.uid); load(); }; return <div className="space-y-4"><div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-black">Notification Center</h2><button className="btn-outline" onClick={markAll}>Mark all as read</button></div>{items.length?<div className="space-y-3">{items.map(n=><NotificationItem key={n.id} item={n} onRead={async(x)=>{await markNotificationAsRead(x.id,currentUser.uid); load();}}/>)}</div>:<EmptyState title="No notifications" description="Updates about bookings, KYC, reports, and approvals will appear here."/>}</div>; }

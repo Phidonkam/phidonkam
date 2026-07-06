@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function NotificationItem({ item, onRead }) { const body=<div className={`rounded-2xl border p-3 ${item.read ? 'bg-white' : 'bg-emerald-50 border-emerald-100'}`}><p className="font-bold text-slate-900">{item.title || item.type || 'Notification'}</p><p className="mt-1 text-sm text-slate-600">{item.message || 'No message'}</p></div>; return item.link ? <Link to={item.link} onClick={()=>onRead?.(item)}>{body}</Link> : body; }

@@ -1,0 +1,1 @@
+export default function AuthCard({ children, className = '' }) { return <section className="container-safe grid min-h-[72vh] place-items-center py-8"><div className={`card w-full max-w-xl p-5 sm:p-7 ${className}`}>{children}</div></section>; }

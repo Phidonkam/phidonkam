@@ -1,0 +1,1 @@
+export default function RatingInput({ value = 5, onChange }) { return <div className="flex gap-1">{[1,2,3,4,5].map((n) => <button key={n} type="button" onClick={() => onChange?.(n)} className={`text-3xl ${n <= value ? 'text-amber-500' : 'text-slate-300'}`}>★</button>)}</div>; }

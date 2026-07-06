@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function Breadcrumb({ items=[] }){return <nav aria-label="Breadcrumb" className="mb-4 text-sm"><ol className="flex flex-wrap items-center gap-2 text-slate-500"><li><Link className="hover:text-emerald-700" to="/">Home</Link></li>{items.map((item,i)=><li key={`${item.label}-${i}`} className="flex items-center gap-2"><span>/</span>{item.to ? <Link className="hover:text-emerald-700" to={item.to}>{item.label}</Link> : <span className="font-semibold text-slate-700">{item.label}</span>}</li>)}</ol></nav>}

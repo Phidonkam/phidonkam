@@ -1,0 +1,2 @@
+import { Link } from 'react-router-dom';
+export default function RecentlyViewedCard({ item }) { return <article className="card overflow-hidden"><img src={item.image || 'https://placehold.co/600x400/e2e8f0/334155?text=Service'} className="h-32 w-full object-cover" alt=""/><div className="p-4"><h3 className="font-black">{item.title}</h3><p className="text-sm text-slate-500">{item.categoryName} • {item.locationName}</p><Link className="btn-primary mt-3 px-3" to={`/services/${item.serviceId}`}>View Again</Link></div></article>; }

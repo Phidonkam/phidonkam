@@ -1,0 +1,2 @@
+const map = { pending: 'bg-amber-50 text-amber-700', accepted: 'bg-blue-50 text-blue-700', rejected: 'bg-rose-50 text-rose-700', completed: 'bg-emerald-50 text-emerald-700', cancelled: 'bg-slate-100 text-slate-700' };
+export default function BookingStatusBadge({ status }) { return <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${map[status] || map.pending}`}>{String(status || 'pending').replace('_',' ')}</span>; }

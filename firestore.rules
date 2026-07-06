@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function userDoc(uid) { return get(/databases/$(database)/documents/users/$(uid)); }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc(request.auth.uid).data.role == 'admin'; }
+    function isProvider() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc(request.auth.uid).data.role == 'provider'; }
+    function isCustomer() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)) && userDoc(request.auth.uid).data.role == 'customer'; }
+    function safeUserUpdate() { return !request.resource.data.diff(resource.data).changedKeys().hasAny(['role','status','providerStatus','verificationStatus','kycStatus','isVerifiedProvider','approvedBy','approvedAt','isFeatured','featuredUntil']); }
+    function publicService() { return resource.data.approvalStatus == 'approved' && resource.data.status == 'published'; }
+    function ownService() { return signedIn() && resource.data.providerId == request.auth.uid; }
+    function safeServiceCreate() { return isProvider() && request.resource.data.providerId == request.auth.uid && request.resource.data.approvalStatus in ['draft','pending'] && !(request.resource.data.keys().hasAny(['approvedBy','approvedAt','featuredUntil'])) && request.resource.data.isFeatured == false; }
+    function safeServiceUpdate() { return isProvider() && resource.data.providerId == request.auth.uid && request.resource.data.providerId == request.auth.uid && request.resource.data.approvalStatus in ['draft','pending','rejected'] && !request.resource.data.diff(resource.data).changedKeys().hasAny(['approvedBy','approvedAt','isFeatured','featuredUntil','averageRating','totalReviews','viewsCount']); }
+
+    match /users/{uid} {
+      allow create: if isOwner(uid) && request.resource.data.uid == request.auth.uid && request.resource.data.role != 'admin';
+      allow read: if isOwner(uid) || isAdmin();
+      allow update: if isAdmin() || (isOwner(uid) && safeUserUpdate());
+      allow delete: if isAdmin();
+    }
+
+    match /categories/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /locations/{id} { allow read: if true; allow write: if isAdmin(); }
+
+    match /services/{serviceId} {
+      allow read: if publicService() || isAdmin() || ownService();
+      allow create: if safeServiceCreate() || isAdmin();
+      allow update: if safeServiceUpdate() || isAdmin();
+      allow delete: if isAdmin() || ownService();
+    }
+
+    match /bookings/{id} {
+      allow create: if isCustomer() && request.resource.data.customerId == request.auth.uid;
+      allow read: if isAdmin() || (signedIn() && (resource.data.customerId == request.auth.uid || resource.data.providerId == request.auth.uid));
+      allow update: if isAdmin() || (signedIn() && resource.data.customerId == request.auth.uid && request.resource.data.customerId == request.auth.uid) || (signedIn() && resource.data.providerId == request.auth.uid && request.resource.data.providerId == request.auth.uid);
+      allow delete: if isAdmin();
+    }
+
+    match /reviews/{id} {
+      allow read: if resource.data.status == 'approved' || isAdmin() || (signedIn() && resource.data.customerId == request.auth.uid) || (signedIn() && resource.data.providerId == request.auth.uid);
+      allow create: if isCustomer() && request.resource.data.customerId == request.auth.uid && request.resource.data.status == 'pending';
+      allow update, delete: if isAdmin();
+    }
+
+    match /favorites/{id} { allow create: if isCustomer() && request.resource.data.userId == request.auth.uid; allow read, delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid); allow update: if false; }
+    match /favoriteProviders/{id} { allow create: if isCustomer() && request.resource.data.userId == request.auth.uid; allow read, delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid); allow update: if false; }
+    match /savedSearches/{id} { allow create: if isCustomer() && request.resource.data.userId == request.auth.uid; allow read, delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid); allow update: if false; }
+    match /recentlyViewedServices/{id} { allow create: if signedIn() && request.resource.data.userId == request.auth.uid; allow read, delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid); allow update: if signedIn() && resource.data.userId == request.auth.uid && request.resource.data.userId == request.auth.uid; }
+
+    match /providerKycDocuments/{id} {
+      allow create: if isProvider() && request.resource.data.providerId == request.auth.uid && request.resource.data.status == 'pending';
+      allow read: if isAdmin() || (signedIn() && resource.data.providerId == request.auth.uid);
+      allow update: if isAdmin() || (isProvider() && resource.data.providerId == request.auth.uid && request.resource.data.providerId == request.auth.uid && request.resource.data.status == 'pending');
+      allow delete: if isAdmin() || (isProvider() && resource.data.providerId == request.auth.uid);
+    }
+
+    match /fraudReports/{id} {
+      allow create: if signedIn() && request.resource.data.reporterId == request.auth.uid && request.resource.data.status == 'open';
+      allow read: if isAdmin() || (signedIn() && resource.data.reporterId == request.auth.uid);
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+    match /fraudReportFiles/{id} { allow create, read: if signedIn(); allow update, delete: if isAdmin(); }
+
+    match /notifications/{id} {
+      allow create: if signedIn() && (request.resource.data.userId == request.auth.uid || isAdmin());
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid && request.resource.data.userId == request.auth.uid);
+    }
+
+    match /auditLogs/{id} {
+      allow create: if signedIn();
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    match /newsletterSubscriptions/{id} { allow create: if true; allow read, update, delete: if isAdmin(); }
+    match /{document=**} { allow read, write: if isAdmin(); }
+  }
+}

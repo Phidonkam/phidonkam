@@ -1,0 +1,1 @@
+export default function ErrorState({ title='Could not load data', message='Please try again.', onRetry }){return <div className="card p-6 text-center"><h2 className="text-lg font-black text-slate-950">{title}</h2><p className="mt-2 text-slate-600">{message}</p>{onRetry ? <button className="btn-primary mt-4" onClick={onRetry}>Try again</button> : null}</div>}

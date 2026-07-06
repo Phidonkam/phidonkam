@@ -1,0 +1,1 @@
+export default function TableSkeleton({ rows=5 }){return <div className="card divide-y divide-slate-100 overflow-hidden">{Array.from({length:rows}).map((_,i)=><div key={i} className="animate-pulse p-4"><div className="h-4 w-1/2 rounded bg-slate-200"/><div className="mt-3 h-3 w-3/4 rounded bg-slate-200"/></div>)}</div>}

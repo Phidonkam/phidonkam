@@ -1,0 +1,9 @@
+import { Link } from 'react-router-dom';
+import StatusBadge from '../../components/common/StatusBadge';
+import { useAuth } from '../../context/AuthContext';
+
+export default function ProviderOnboardingPage() {
+  const { userProfile } = useAuth();
+  const checklist = ['Business profile created', 'Upload KYC documents', 'Add your first service', 'Admin reviews your profile', 'Go live after approval'];
+  return <section className="space-y-6"><div className="card p-5 sm:p-7"><p className="text-sm font-bold uppercase tracking-wide text-brand-700">Provider onboarding</p><h2 className="mt-1 text-2xl font-black">Account created successfully</h2><p className="mt-3 text-slate-600">Your provider account is pending review. You can prepare your services, but they will go live only after approval.</p><div className="mt-4 flex flex-wrap gap-2"><StatusBadge value={userProfile?.providerStatus || 'pending'}/><StatusBadge value={userProfile?.verificationStatus || 'unverified'}/><StatusBadge value={userProfile?.kycStatus || 'not_submitted'}/></div></div><div className="grid gap-5 lg:grid-cols-[1fr_0.8fr]"><div className="card p-5"><h3 className="text-lg font-black">What happens next</h3><div className="mt-4 space-y-3">{checklist.map((item, index) => <div className="flex items-center gap-3" key={item}><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-50 text-sm font-black text-brand-700">{index + 1}</span><span className="font-medium text-slate-700">{item}</span></div>)}</div></div><div className="card p-5"><h3 className="text-lg font-black">Next actions</h3><div className="mt-4 grid gap-3"><Link className="btn-primary w-full" to="/provider/dashboard">Go to Provider Dashboard</Link><button className="btn-outline w-full" type="button">Upload KYC documents</button><button className="btn-outline w-full" type="button">Add Service</button></div></div></div></section>;
+}

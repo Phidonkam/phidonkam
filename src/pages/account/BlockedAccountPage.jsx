@@ -1,0 +1,2 @@
+import { useAuth } from '../../context/AuthContext';
+export default function BlockedAccountPage() { const { logout } = useAuth(); return <section className="container-safe grid min-h-[70vh] place-items-center py-10"><div className="card max-w-lg p-6 text-center"><h1 className="text-2xl font-black text-red-700">Account blocked</h1><p className="mt-3 text-slate-600">Your account has been blocked. Please contact PHIDONKAM support if you believe this is a mistake.</p><button className="btn-primary mt-6" onClick={logout}>Logout</button></div></section>; }
