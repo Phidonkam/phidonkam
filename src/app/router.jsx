@@ -143,5 +143,7 @@ export const router = createBrowserRouter([
       { path: '/admin/seed', element: <DashboardLayout title="Seed Data"/>, children: [{ index: true, element: <SeedDataPage/> }] },
     ]},
   ]},
-  { path: '*', element: <NotFoundPage/> },
-]);
+    { path: '*', element: <NotFoundPage/> },
+], {
+  basename: '/phidonkam',
+});
